@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ground Claims"
+  short_description: "Verify before asserting"
+  default_prompt: "Use $ground-claims before answering: state the goal as an end state, separate observed from assumed, verify the facts the answer rests on, try to disprove it, then state it with grammar matching the evidence."

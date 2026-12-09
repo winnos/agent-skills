@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secret Scan"
+  short_description: "Find leaked credentials"
+  default_prompt: "Use $secret-scan to check the working tree, git history, tracked files and logs for credentials — and say what must be rotated, since deleting a committed secret does not undo the exposure."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Review"
+  short_description: "Review a diff against its intention"
+  default_prompt: "Use $diff-review on this diff: does it do what it was meant to, what else flows through the changed code, is anything out of scope, and which invariants does it touch — with evidence and a list of what was not checked."

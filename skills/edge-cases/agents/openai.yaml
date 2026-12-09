@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edge Cases"
+  short_description: "What this will actually meet"
+  default_prompt: "Use $edge-cases to enumerate what this will meet in production — absent, boundary, repeat, out-of-order, concurrent, failure, scale, tenancy — ranked by what each would break."

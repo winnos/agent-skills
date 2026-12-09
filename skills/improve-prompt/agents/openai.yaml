@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Sharpen"
+  short_description: "Make a rough prompt executable"
+  default_prompt: "Use $improve-prompt to upgrade this prompt into one an agent can execute reliably — add the missing objective, context, output contract, verification and stop condition, without executing the task itself."
