@@ -4,7 +4,7 @@
 
 SEO and GEO without folklore, plus engineering skills that verify before they claim. The ten skills work with Claude Code, Codex, Grok, and Devin.
 
-In the search references, every claim names its source and the date it was checked. Rows that haven’t been re-checked say so. [SEO sources](skills/seo-audit/references/sources.md) · [AI crawler sources](skills/ai-search-visibility/references/ai-crawlers.md)
+The search reference sheets list their sources with the date they were checked; rows that haven't been re-checked say so. [SEO sources](skills/seo-audit/references/sources.md) · [AI crawler sources](skills/ai-search-visibility/references/ai-crawlers.md)
 
 ## Skills
 
@@ -53,7 +53,7 @@ The installer links skills to the clone by default. Keep the clone in place and 
 | Grok | `~/.grok/skills/` |
 | Devin | `~/.config/devin/skills/` |
 
-Devin also reads `~/.agents/skills/` and `~/.claude/skills/` globally. If you install for Codex first, a later Devin install reuses the matching Codex entry. If you install for Devin first and Codex later, both entries stay on disk until you remove the Devin entry yourself. The installer also reuses matching Claude Code entries for Devin. Devin can list the Claude Code and Codex entries for the same skill separately.
+Devin also reads `~/.agents/skills/` and `~/.claude/skills/` globally. If you install for Codex first, a later Devin install reuses the matching Codex entry. If you install for Devin first and Codex later, both entries stay on disk until you remove the Devin entry yourself. The installer reuses a matching shared entry for Devin even with `--copy`. Devin lists Claude Code skills as `/claude:<name>` and can list the Claude Code and Codex entries for the same skill separately.
 
 The installer leaves existing entries untouched. To uninstall a skill, switch between link and copy, or refresh an installed copy, remove its entry yourself first.
 
