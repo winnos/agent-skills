@@ -8,6 +8,11 @@ for skill_dir in "$repo_dir"/skills/*; do
     fi
 done
 
+if [[ ${#available_skills[@]} -eq 0 ]]; then
+    printf '%s\n' 'No skills found next to install.sh. Run it from the cloned repository.' >&2
+    exit 2
+fi
+
 usage() {
     printf '%s\n' \
         'Usage: install.sh --agent <claude|codex|grok|devin|all> [--agent <name> ...] [--copy] [skill ...]' \
@@ -75,6 +80,7 @@ same_link() {
 
 same_copy() {
     [[ -d $2 && ! -L $2 ]] &&
+        [[ -z $(find "$2" -type l -print -quit) ]] &&
         diff -rq -x __pycache__ -x .DS_Store "$1" "$2" >/dev/null
 }
 
@@ -103,7 +109,7 @@ install_skill() {
             return 1
         fi
     else
-        ln -s "$source_dir" "$target_dir/" || return 1
+        ln -s "$source_dir" "$target" || return 1
     fi
     printf 'Installed: %s\n' "$target"
 }
@@ -117,6 +123,8 @@ install_for_devin() {
             printf 'Already available to Devin through %s\n' "$shared"
         else
             report_conflict "$shared"
+            printf 'Skipped the Devin install of %s: %s was not installed from this clone.\n' \
+                "$skill" "$shared" >&2
             conflict=1
         fi
     done
@@ -145,9 +153,10 @@ for agent in claude codex grok devin; do
         if [[ $agent == devin ]]; then
             install_for_devin "$source_dir" "$skill" || status=1
         elif install_skill "$source_dir" "$target_dir" "$target"; then
-            if [[ $agent == codex || $agent == claude ]] && entry_exists "$devin_dir/$skill"; then
-                printf 'Devin can also find %s. To keep one installed entry, remove %s yourself.\n' \
-                    "$target" "$devin_dir/$skill" >&2
+            if [[ $agent == codex || $agent == claude ]] &&
+               { same_link "$source_dir" "$devin_dir/$skill" || same_copy "$source_dir" "$devin_dir/$skill"; }; then
+                printf 'Devin may list this skill twice (%s and %s). Remove %s yourself if you want only one.\n' \
+                    "$target" "$devin_dir/$skill" "$devin_dir/$skill" >&2
             fi
         else
             status=1
