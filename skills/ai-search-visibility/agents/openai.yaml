@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Search Visibility"
+  short_description: "Be found, cited and described right by AI answers"
+  default_prompt: "Use $ai-search-visibility: confirm the page is indexed first, run scripts/crawler_access.py to separate search, user and training crawlers, check Google's generative AI controls, review citability and the brand's claim ledger, and measure with a frozen prompt panel reported as rates with denominators."

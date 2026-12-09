@@ -1,0 +1,4 @@
+interface:
+  display_name: "Root Cause"
+  short_description: "Prove why it broke before fixing"
+  default_prompt: "Use $debug to reproduce this failure, trace it to the line that causes it, and show the evidence — without changing any code until the cause is proven."

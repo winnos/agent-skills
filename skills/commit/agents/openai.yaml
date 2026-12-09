@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Split"
+  short_description: "Group a messy tree into clean commits"
+  default_prompt: "Use $commit to group the working tree into coherent commits, stage each group by explicit path, scan for secrets, and keep going until nothing in scope is left uncommitted."

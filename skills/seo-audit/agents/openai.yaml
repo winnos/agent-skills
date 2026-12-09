@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Audit"
+  short_description: "Find what keeps pages out of search"
+  default_prompt: "Use $seo-audit: run scripts/seo_probe.py on one URL per template, diagnose in dependency order (access, status, indexability, rendering, consolidation, discovery, intent, appearance, experience), rank by what each problem costs the site, and give every finding a Passes-when check that a live fetch can confirm."

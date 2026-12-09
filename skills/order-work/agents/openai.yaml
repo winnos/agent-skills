@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execution Order"
+  short_description: "Order work that priority alone cannot"
+  default_prompt: "Use $order-work to turn this list into an executable order — separate prerequisites from priority, catch circular dependencies, and explain every case where a lower-priority item has to go first."
